@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link"
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -19,14 +20,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
+  team,
+  analytics
 }: Readonly<{
   children: React.ReactNode;
+  team: React.ReactNode;
+  analytics: React.ReactNode;
 }>) {
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        {team}
+        {analytics}
+        <Link className="text-blue-500 block" href="/setting">Setting</Link>
         {children}
       </body>
     </html>
